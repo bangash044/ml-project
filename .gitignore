@@ -1,11 +1,16 @@
 # Python and local environments
 .venv/
 .venv_ml/
+venv/
+backend/venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .env
 .env.*
+
+# Personal files
+personalinfo.txt
 
 # Angular dependencies and build outputs
 frontend/node_modules/
