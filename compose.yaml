@@ -12,3 +12,13 @@ services:
       - "4200:4200"
     depends_on:
       - backend
+
+  php-backend:
+    build: ./php-backend
+    container_name: ml-php-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - BACKEND_URL=${BACKEND_URL:-http://backend:5000}
+    depends_on:
+      - backend
