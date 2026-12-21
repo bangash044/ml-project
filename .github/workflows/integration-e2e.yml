@@ -1,0 +1,30 @@
+name: Integration E2E
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the stack
+        run: docker compose up -d --build
+      - name: Test Flask prediction
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf -X POST -H "Content-Type: application/json" \
+              -d @backend/test_payload.json http://localhost:5000/predict && break
+            sleep 3
+            if [ "$i" = "30" ]; then docker compose logs; exit 1; fi
+          done
+      - name: Test PHP prediction (forwarded to Flask)
+        run: |
+          curl -sf -X POST -H "Content-Type: application/json" \
+            -d @backend/test_payload.json http://localhost:8000/predict
+      - name: Stop the stack
+        if: always()
+        run: docker compose down
