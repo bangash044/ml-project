@@ -9,7 +9,7 @@ services:
     build: ./frontend
     container_name: ml-frontend
     ports:
-      - "4200:4200"
+      - "4200:80"
     depends_on:
       - backend
 
